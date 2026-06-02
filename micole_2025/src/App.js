@@ -1,23 +1,30 @@
 import './App.css';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import Academias from './components/Academias';
-import SobreNosotros from './components/SobreNosotros';
-import Servicios from './components/Servicios';
 import Footer from './components/Footer';
+import Home from './pages/Home';
+import Colegios from './pages/Colegios';
+import Informacion from './pages/Informacion';
+import PaginaSobreNosotros from './pages/SobreNosotros';
+import Contacto from './pages/Contacto';
+import PaginaServicios from './pages/Servicios';
 
 function App() {
   return (
-    <div className="App">
-      <Navbar />
-      <Hero />
-      <main>
-        <Academias />
-        <SobreNosotros />
-        <Servicios />
-      </main>
-      <Footer />
-    </div>
+    <Router>
+      <div className="App">
+        <Navbar />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/colegios" element={<Colegios />} />
+          <Route path="/informacion" element={<Informacion />} />
+          <Route path="/sobre-nosotros" element={<PaginaSobreNosotros />} />
+          <Route path="/contacto" element={<Contacto />} />
+          <Route path="/servicios" element={<PaginaServicios />} />
+        </Routes>
+        <Footer />
+      </div>
+    </Router>
   );
 }
 
