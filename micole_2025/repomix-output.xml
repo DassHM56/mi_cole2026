@@ -1,0 +1,1414 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+.gitignore
+img/academia-2.jpg
+img/academia-3.jpg
+img/colegio-1.png
+img/colegio-2.png
+img/colegio1.jpg
+img/grupo8.png
+img/padres.jpg
+package.json
+public/favicon.ico
+public/index.html
+public/logo192.png
+public/logo512.png
+public/manifest.json
+public/robots.txt
+README.md
+src/App.css
+src/App.js
+src/App.test.js
+src/index.css
+src/index.js
+src/logo.svg
+src/reportWebVitals.js
+src/setupTests.js
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path=".gitignore">
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+# testing
+/coverage
+
+# production
+/build
+
+# misc
+.DS_Store
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+</file>
+
+<file path="package.json">
+{
+  "name": "micole_2025",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^13.5.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-scripts": "5.0.1",
+    "web-vitals": "^2.1.4"
+  },
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject"
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app",
+      "react-app/jest"
+    ]
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  }
+}
+</file>
+
+<file path="public/index.html">
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta
+      name="description"
+      content="Web site created using create-react-app"
+    />
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
+    <!--
+      manifest.json provides metadata used when your web app is installed on a
+      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
+    -->
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+    <!--
+      Notice the use of %PUBLIC_URL% in the tags above.
+      It will be replaced with the URL of the `public` folder during the build.
+      Only files inside the `public` folder can be referenced from the HTML.
+
+      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
+      work correctly both with client-side routing and a non-root public URL.
+      Learn how to configure a non-root public URL by running `npm run build`.
+    -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>React App</title>
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+    <!--
+      This HTML file is a template.
+      If you open it directly in the browser, you will see an empty page.
+
+      You can add webfonts, meta tags, or analytics to this file.
+      The build step will place the bundled scripts into the <body> tag.
+
+      To begin the development, run `npm start` or `yarn start`.
+      To create a production bundle, use `npm run build` or `yarn build`.
+    -->
+  </body>
+</html>
+</file>
+
+<file path="public/manifest.json">
+{
+  "short_name": "React App",
+  "name": "Create React App Sample",
+  "icons": [
+    {
+      "src": "favicon.ico",
+      "sizes": "64x64 32x32 24x24 16x16",
+      "type": "image/x-icon"
+    },
+    {
+      "src": "logo192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "logo512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#000000",
+  "background_color": "#ffffff"
+}
+</file>
+
+<file path="public/robots.txt">
+# https://www.robotstxt.org/robotstxt.html
+User-agent: *
+Disallow:
+</file>
+
+<file path="README.md">
+# Getting Started with Create React App
+
+This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+
+## Available Scripts
+
+In the project directory, you can run:
+
+### `npm start`
+
+Runs the app in the development mode.\
+Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+
+The page will reload when you make changes.\
+You may also see any lint errors in the console.
+
+### `npm test`
+
+Launches the test runner in the interactive watch mode.\
+See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+
+### `npm run build`
+
+Builds the app for production to the `build` folder.\
+It correctly bundles React in production mode and optimizes the build for the best performance.
+
+The build is minified and the filenames include the hashes.\
+Your app is ready to be deployed!
+
+See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+
+### `npm run eject`
+
+**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+
+If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+
+Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+
+You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+
+## Learn More
+
+You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+
+To learn React, check out the [React documentation](https://reactjs.org/).
+
+### Code Splitting
+
+This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+
+### Analyzing the Bundle Size
+
+This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+
+### Making a Progressive Web App
+
+This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+
+### Advanced Configuration
+
+This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+
+### Deployment
+
+This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+
+### `npm run build` fails to minify
+
+This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+</file>
+
+<file path="src/App.css">
+/* Reset básico y estilos generales */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* Paletas de colores de layout */
+:root {
+  --primary-color: #3A50A0;
+  --secondary-color: #F39C12;
+  --accent-color: #2ecc71;
+  --dark-color: #2c3e50;
+  --light-color: #f8f9fa;
+  --text-color: #333;
+  --light-text: #ffffff;
+  --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  --shadow-sm: 0 2px 5px rgba(0,0,0,0.1);
+  --shadow-md: 0 4px 8px rgba(0,0,0,0.12), 0 2px 4px rgba(0,0,0,0.08);
+  --shadow-lg: 0 15px 30px rgba(0,0,0,0.11), 0 5px 15px rgba(0,0,0,0.08);
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  color: var(--text-color);
+  background-color: #fff;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Montserrat', sans-serif;
+  margin: 0 0 1em 0;
+  line-height: 1.2;
+}
+
+.App {
+  overflow-x: hidden;
+}
+
+/* --- Estilos de las secciones --- */
+
+/* 1. Barra Superior */
+.cabecera-seccion {
+  background: linear-gradient(135deg, var(--primary-color) 0%, #1a2980 100%);
+  padding: 15px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1em;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.cabecera-seccion a {
+  color: white;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo-icon {
+  font-size: 1.8em;
+  color: var(--secondary-color);
+  animation: caminar 3s infinite linear;
+  transform-origin: bottom center;
+}
+
+@keyframes caminar {
+  0%, 100% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
+
+.cabecera-seccion a h1 {
+  margin: 0;
+  font-size: 2em;
+  font-weight: 800;
+  letter-spacing: -1px;
+  background: linear-gradient(45deg, #ffffff, #f3f3f3);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  text-shadow: 0px 2px 4px rgba(0,0,0,0.15);
+  animation: rotacion 3s ease-in-out infinite alternate;
+}
+
+.cabecera-navegacion ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+}
+
+.cabecera-navegacion li {
+  margin-left: 30px;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.cabecera-navegacion a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  padding: 15px 15px;
+  border-radius: 30px;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.cabecera-navegacion a:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: var(--secondary-color);
+  transition: var(--transition);
+  z-index: -1;
+  border-radius: 30px;
+}
+
+.cabecera-navegacion a:hover {
+  color: var(--primary-color);
+  transform: translateY(-3px);
+}
+
+.cabecera-navegacion a:hover:before {
+  left: 0;
+}
+
+/* 2. Sección contenido*/
+.contenido-seccion {
+  position: relative;
+  color: white;
+  height: 85vh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.contenido-imagen {
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  top: 0;
+  left: 0; 
+  background-image: url('/img/colegio-1.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transform: scale(1.05);
+  animation: efecto-zoom 20s infinite alternate ease-in-out;
+}
+
+@keyframes efecto-zoom {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.1);
+  }
+}
+
+.contenido-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(0,0,0,0.7) 0%, rgba(58,80,160,0.7) 100%);
+  z-index: 1;
+}
+
+.contenido-tarjeta {
+  position: relative;
+  max-width: 650px;
+  min-width: 300px;
+  margin-left: 5%;
+  margin-bottom: 10%;
+  z-index: 2;
+  animation: mausealto 1s ease-out forwards;
+  backdrop-filter: blur(5px);
+  background-color: rgba(44, 62, 80, 0.6);
+  padding: 40px;
+  border-radius: 10px;
+  box-shadow: var(--shadow-lg);
+  border-left: 5px solid var(--secondary-color);
+}
+
+@keyframes mausealto {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.contenido-tarjeta h1 {
+  color: var(--secondary-color);
+  font-size: 3.5em;
+  margin-bottom: 0.2em;
+  font-weight: 800;
+  line-height: 1.1;
+  text-shadow: 0px 2px 4px rgba(0,0,0,0.3);
+}
+
+.contenido-tarjeta p {
+  margin: 0;
+  font-size: 1.3em;
+  opacity: 0.9;
+}
+
+/* 3. Sección "Mejores academias Peru" */
+.seccion-academias {
+  padding: 80px 5%;
+  text-align: center;
+  background: linear-gradient(180deg, #fff 0%, #f9f9f9 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.seccion-academias::before {
+  content: '';/*crear un efecto de fondo*/
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  top: -50%;
+  left: -50%;
+  background: radial-gradient(ellipse at center, rgba(58,80,160,0.05) 0%, rgba(58,80,160,0) 70%);
+  z-index: 0;
+}
+
+.seccion-academias h2 {
+  color: var(--primary-color);
+  font-size: 2.8em;
+  margin-bottom: 50px;
+  position: relative;
+  display: inline-block;
+  font-weight: 700;
+  z-index: 1;
+}
+
+.seccion-academias h2::after {
+  content: '';
+  position: absolute;
+  width: 100px;
+  height: 4px;
+  background: var(--secondary-color);
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 2px;
+}
+
+.tarjetas-1 {
+  display: flex;
+  justify-content: space-around;
+  gap: 30px;
+  flex-wrap: wrap;
+  text-align: left;
+  margin-bottom: 50px;
+  z-index: 1;
+  position: relative;
+}
+
+.tarjeta-2 {
+  flex-basis: 30%;
+  min-width: 250px;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  position: relative;
+  background-color: white;
+  transform: translateY(0);
+}
+
+.tarjeta-2:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-lg);
+}
+
+.imagen-leccion-placeholder {
+  height: 220px;
+  display: block;
+  background-image: url('/img/colegio-2.png');
+  background-size: cover;
+  background-position: 10px -10px;
+  background-repeat: no-repeat;
+  position: relative;
+  transition: var(--transition);
+}
+
+.tarjeta-2:hover .imagen-leccion-placeholder {
+  transform: scale(1.05);
+}
+
+.lesson__matematica {
+  background-image: url('/img/academia-2.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.lesson__RendimientoAcademico {
+  background-image: url('/img/academia-3.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.lesson-card h3 {
+  color: var(--primary-color);
+  padding: 20px 20px 10px 20px;
+  margin: 0;
+  font-size: 1.5em;
+  position: relative;
+}
+
+.lesson-card h3::after {
+  content: '';
+  position: absolute;
+  width: 50px;
+  height: 3px;
+  background: var(--secondary-color);
+  bottom: 0;
+  left: 20px;
+}
+
+.lesson-card p {
+  padding: 15px 20px 25px 20px;
+  font-size: 1.1em;
+  color: #555;
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* 4. Sección "SObre nosotros" */
+.info-micole {
+  display: flex;
+  align-items: stretch;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  margin: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.info-text {
+  flex: 1;
+  padding: 80px 5%;
+  position: relative;
+  z-index: 1;
+}
+
+.info-text::before {
+  content: '';
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(58,80,160,0.05) 0%, rgba(58,80,160,0) 70%);
+  top: -250px;
+  left: -250px;
+  z-index: -1;
+}
+
+.info-text h3 {
+  color: var(--primary-color);
+  font-size: 2.3em;
+  margin-bottom: 25px;
+  position: relative;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.info-text p {
+  font-size: 1.2em;
+  color: #555;
+  margin: 0 0 30px 0;
+  line-height: 1.8;
+}
+
+.info-image-micole {
+  flex: 1;
+  background-image: url('/img/padres.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 400px;
+  position: relative;
+  box-shadow: inset 0 0 0 2000px rgba(0, 0, 0, 0.1);
+  transition: var(--transition);
+  overflow: hidden;
+}
+
+.info-image-micole::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(58,80,160,0.2) 0%, rgba(0,0,0,0) 100%);
+  z-index: 1;
+}
+
+/* 5. Sección "Nuestro equipo" */
+.seccion-servicio {
+  display: flex;
+  align-items: stretch;
+  margin: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.seccion-servicio-imagen {
+  flex: 1;
+  background-image: url('/img/grupo8.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 400px;
+  position: relative;
+  box-shadow: inset 0 0 0 2000px rgba(0, 0, 0, 0.1);
+  transition: var(--transition);
+}
+
+.seccion-servicio-imagen::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(0,0,0,0) 0%, rgba(58,80,160,0.2) 100%);
+  z-index: 1;
+}
+
+.seccion-servicio-text {
+  flex: 1;
+  background: linear-gradient(135deg, var(--primary-color) 0%, #1a2980 100%);
+  color: white;
+  padding: 80px 5%;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.seccion-servicio-text::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+  z-index: -1;
+}
+
+.seccion-servicio-text h3 {
+  color: var(--secondary-color);
+  font-size: 2.3em;
+  margin-bottom: 25px;
+  position: relative;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.seccion-servicio-text p {
+  font-size: 1.2em;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+/* Botón "Leer mas" */
+.read-more-btn {
+  background: linear-gradient(45deg, var(--secondary-color) 0%, #e67e22 100%);
+  color: white;
+  border: none;
+  padding: 16px 35px;
+  border-radius: 50px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  font-size: 1em;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 4px 15px rgba(243, 156, 18, 0.4);
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  text-transform: uppercase;
+  outline: none;
+}
+
+.read-more-btn:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(45deg, #e67e22 0%, var(--secondary-color) 100%);
+  transition: var(--transition);
+  z-index: -1;
+}
+
+.read-more-btn:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 7px 25px rgba(243, 156, 18, 0.5);
+}
+
+.read-more-btn:hover:before {
+  width: 100%;
+}
+
+/* 6. Pie de página */
+.footer-main {
+  background: linear-gradient(135deg, #2c3e50 0%, #1a2530 100%);
+  color: white;
+  padding: 80px 5% 60px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 50px;
+  position: relative;
+  overflow: hidden;
+}
+
+.footer-main::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  background: radial-gradient(ellipse at top right, rgba(58,80,160,0.2) 0%, rgba(58,80,160,0) 70%);
+  z-index: 0;
+}
+
+.footer-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+  z-index: 1;
+}
+
+.footer-logo h1 {
+  color: white;
+  margin: 0;
+  font-size: 2.5em;
+  position: relative;
+  font-weight: 800;
+}
+
+.footer-logo h1::after {
+  content: '';
+  position: absolute;
+  width: 40px;
+  height: 3px;
+  background: var(--secondary-color);
+  bottom: -10px;
+  left: 0;
+}
+
+.footer-logo p {
+  color: #cccccc;
+  margin-top: 25px;
+  font-size: 1.05em;
+  line-height: 1.7;
+}
+
+.footer-enlaces {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 1;
+}
+
+.footer-enlaces h3 {
+  color: var(--secondary-color);
+  margin-bottom: 30px;
+  font-size: 1.5em;
+  position: relative;
+  font-weight: 600;
+}
+
+.footer-enlaces h3::after {
+  content: '';
+  position: absolute;
+  bottom: -12px;
+  left: 0;
+  width: 40px;
+  height: 3px;
+  background: var(--secondary-color);
+}
+
+.footer-enlaces ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-enlaces li {
+  margin-bottom: 15px;
+}
+
+.footer-enlaces a {
+  color: #cccccc;
+  text-decoration: none;
+  transition: var(--transition);
+  display: inline-block;
+  position: relative;
+  padding-left: 15px;
+}
+
+.footer-enlaces a::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  transition: var(--transition);
+  opacity: 0;
+  transform: translateX(-10px);
+}
+
+.footer-enlaces a:hover {
+  color: var(--secondary-color);
+  padding-left: 25px;
+}
+
+.footer-enlaces a:hover::before {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.footer-contacto {
+  position: relative;
+  z-index: 1;
+}
+
+.footer-contacto h3 {
+  color: var(--secondary-color);
+  margin-bottom: 30px;
+  font-size: 1.5em;
+  position: relative;
+  font-weight: 600;
+}
+
+.footer-contacto h3::after {
+  content: '';
+  position: absolute;
+  bottom: -12px;
+  left: 0;
+  width: 40px;
+  height: 3px;
+  background: var(--secondary-color);
+}
+
+.footer-contacto p {
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  color: #cccccc;
+  font-size: 1.05em;
+}
+
+.footer-contacto p i {
+  margin-right: 15px;
+  color: var(--secondary-color);
+  font-size: 1.2em;
+  width: 25px;
+  text-align: center;
+  transition: var(--transition);
+}
+
+.footer-contacto p:hover i {
+  transform: scale(1.2);
+}
+
+.social-icons {
+  display: flex;
+  margin-top: 30px;
+  gap: 15px;
+}
+
+.social-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.05);
+  color: white;
+  font-size: 1.3em;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.social-icon::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--secondary-color);
+  transition: var(--transition);
+  opacity: 0;
+  z-index: -1;
+  transform: scale(0);
+  border-radius: 50%;
+}
+
+.social-icon:hover {
+  transform: translateY(-7px);
+  color: white;
+}
+
+.social-icon:hover::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.footer-bottom {
+  background-color: #1a2530;
+  color: #9ca6af;
+  text-align: center;
+  padding: 25px 5%;
+  font-size: 0.95em;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  position: relative;
+}
+
+@media (max-width: 1024px) {
+  .contenido-tarjeta h1 {
+    font-size: 3em;
+  }
+  
+  .seccion-academias h2, 
+  .info-text h3,
+  .seccion-servicio-text h3 {
+    font-size: 2em;
+  }
+}
+
+@media (max-width: 768px) {
+  .cabecera-seccion {
+    flex-direction: column;
+    padding: 15px;
+  }
+  
+  .cabecera-seccion a h1 {
+    margin-bottom: 15px;
+  }
+  
+  .cabecera-navegacion ul {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  .cabecera-navegacion li {
+    margin: 5px 10px;
+  }
+  
+  .contenido-seccion {
+    height: 70vh;
+  }
+  
+  .contenido-tarjeta {
+    margin: 0 auto;
+    max-width: 85%;
+    padding: 30px;
+  }
+  
+  .contenido-tarjeta h1 {
+    font-size: 2.3em;
+  }
+  
+  .info-micole,
+  .seccion-servicio {
+    flex-direction: column;
+  }
+  
+  .seccion-servicio {
+    flex-direction: column-reverse;
+  }
+  
+  .tarjeta-2 {
+    flex-basis: 100%;
+  }
+  
+  .info-image-micole,
+  .seccion-servicio-imagen {
+    min-height: 300px;
+  }
+  
+  .info-text,
+  .seccion-servicio-text {
+    padding: 50px 5%;
+  }
+  
+  .footer-main {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 40px;
+  }
+  
+  .footer-logo,
+  .footer-enlaces,
+  .footer-contacto {
+    align-items: center;
+  }
+  
+  .footer-enlaces h3::after,
+  .footer-contacto h3::after,
+  .footer-logo h1::after {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  
+  .footer-enlaces a {
+    padding-left: 0;
+  }
+  
+  .footer-enlaces a:hover {
+    padding-left: 0;
+    transform: translateY(-3px);
+  }
+  
+  .footer-enlaces a::before {
+    display: none;
+  }
+  
+  .social-icons {
+    justify-content: center;
+  }
+  
+  .footer-contacto p {
+    justify-content: center;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .footer-contacto p i {
+    margin-right: 0;
+    margin-bottom: 5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .contenido-tarjeta {
+    padding: 20px;
+  }
+  
+  .contenido-tarjeta h1 {
+    font-size: 2em;
+  }
+  
+  .tarjeta-2 h3 {
+    font-size: 1.3em;
+  }
+  
+  .info-text h3,
+  .seccion-servicio-text h3 {
+    font-size: 1.7em;
+  }
+  
+  .read-more-btn {
+    padding: 12px 25px;
+    font-size: 0.9em;
+  }
+}
+
+/* Animaciones */
+@keyframes rotacion {
+  0% {
+    transform: rotate(-1.5deg);
+  }
+  50% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(1.5deg);
+  }
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+</file>
+
+<file path="src/App.js">
+import './App.css';
+
+
+
+function App() {
+  return (
+    <div className="App">
+      
+      <div className="cabecera-seccion">
+        <a href="#" className="logo-container">
+          <h1>Mi Cole</h1>
+          <i className="fas fa-user-graduate logo-icon"></i>
+        </a>
+        <nav className="cabecera-navegacion">
+          <ul>
+            <li><a href="#">Colegios</a></li>
+            <li><a href="#">Información</a></li>
+            <li><a href="#">Sobre Nosotros</a></li>
+            <li><a href="#">Contacto</a></li>
+            <li><a href="#">Servicios</a></li>
+          </ul>
+        </nav>
+      </div>
+
+     
+      <header className="contenido-seccion">
+        <div className="contenido-imagen"></div>
+        <div className="contenido-overlay"></div>
+        <div className="contenido-tarjeta">
+          <h1>Mi colegio, yo elijo la calidad de estudio</h1>
+          <p>micolePeru@gmail.com</p>
+        </div>
+      </header>
+
+      <main>
+        {/* 3. Sección "Academias de Perú" */}
+        <section className="seccion-academias">
+          <h2>Las mejores academias de Perú</h2>
+          <div className="tarjetas-1">
+            <div className="tarjeta-2">
+              <div className="imagen-leccion-placeholder">
+                
+              </div>
+              <h3>Academia de Inglés</h3>
+              <p>Aprende inglés con los mejores profesores de Perú, gramatica, vocabulario, conversacion, etc</p>
+            </div>
+            <div className="tarjeta-2">
+              <div className="imagen-leccion-placeholder lesson__matematica"></div>
+              <h3>Aprende Matemática</h3>
+              <p>Aprende matemática con los mejores profesores de Perú razonamiento matematico, aritmetica, algebra, geometria, trigonometria, calculo, etc</p>
+            </div>
+            <div className="tarjeta-2">
+              <div className="imagen-leccion-placeholder lesson__RendimientoAcademico"></div>
+              <h3>Rendimiento Académico</h3>
+              <p>Mejor en los cursos que no sientes que no aprendes, aqui tienes la solucion aqui te mostraremos la forma de mejorar tu rendimiento academico</p>
+            </div>
+          </div>
+          <button className="read-more-btn">MAS INFORMACIÓN</button>
+        </section>
+
+        {/* 4. Sección "Science Experiment" */}
+        <section className="info-micole">
+          <div className="info-text">
+            <h3>Mi Cole buscamos por ti la mejor calidad de estudio</h3>
+            <p>En mi colegio buscamos por ti la mejor calidad de estudio, para que puedas tener un mejor rendimiento academico, y asi poder tener un futuro mas brillante dando la informacion de los mejores colegios de Perú</p>
+            <button className="read-more-btn">SOBRE NOSOTROS</button>
+          </div>
+          <div className="info-image-micole"></div>
+        </section>
+
+        <section className="seccion-servicio">
+          <div className="seccion-servicio-imagen"></div>
+          <div className="seccion-servicio-text">
+            <h3>Brindamos servicios de calidad para tu hijo</h3>
+            <p>En Mi Cole buscamos por ti la mejor calidad de estudio, para que puedas tener un mejor rendimiento academico, y asi poder tener un futuro mas brillante dando la informacion de los mejores colegios de Perú tambien armamos la mejor estudio academico para tu hijo escribanos en nuestras redes sociales precione el boton para saber mas información</p>
+            <button className="read-more-btn">Servicio</button>
+          </div>
+        </section>
+      </main>
+
+      {/* Pie de página */}
+      <footer>
+        <div className="footer-main">
+          <div className="footer-logo">
+            <h1>Mi Cole</h1>
+            <p>Brindamos información actualizada sobre los mejores colegios para tus hijos, ayudándote a tomar la mejor decisión educativa.</p>
+            <div className="social-icons">
+              <a href="#" className="social-icon"><i className="fab fa-facebook-f"></i></a>
+              <a href="#" className="social-icon"><i className="fab fa-twitter"></i></a>
+              <a href="#" className="social-icon"><i className="fab fa-instagram"></i></a>
+            </div>
+          </div>
+          
+          <div className="footer-enlaces">
+            <h3>Enlaces</h3>
+            <ul>
+              <li><a href="#">Colegios</a></li>
+              <li><a href="#">Información</a></li>
+              <li><a href="#">Sobre Nosotros</a></li>
+              <li><a href="#">Contacto</a></li>
+              <li><a href="#">Servicios</a></li>
+            </ul>
+          </div>
+          
+          <div className="footer-contacto">
+            <h3>Contacto</h3>
+            <p><i className="fas fa-map-marker-alt"></i> Av. Las Palmeras 123, Lima, Perú</p>
+            <p><i className="fas fa-phone-alt"></i> +51 987 654 321</p>
+            <p><i className="fas fa-envelope"></i> info@micole.edu.pe</p>
+          </div>
+        </div>
+        
+        <div className="footer-bottom">
+          <p>&copy; {new Date().getFullYear()} MiCole. Todos los derechos reservados.</p>
+        </div>
+      </footer>
+
+    </div>
+  );
+}
+
+export default App;
+</file>
+
+<file path="src/App.test.js">
+import { render, screen } from '@testing-library/react';
+import App from './App';
+
+test('renders learn react link', () => {
+  render(<App />);
+  const linkElement = screen.getByText(/learn react/i);
+  expect(linkElement).toBeInTheDocument();
+});
+</file>
+
+<file path="src/index.css">
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+</file>
+
+<file path="src/index.js">
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import './index.css';
+import App from './App';
+import reportWebVitals from './reportWebVitals';
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);
+
+// If you want to start measuring performance in your app, pass a function
+// to log results (for example: reportWebVitals(console.log))
+// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
+reportWebVitals();
+</file>
+
+<file path="src/logo.svg">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 841.9 595.3"><g fill="#61DAFB"><path d="M666.3 296.5c0-32.5-40.7-63.3-103.1-82.4 14.4-63.6 8-114.2-20.2-130.4-6.5-3.8-14.1-5.6-22.4-5.6v22.3c4.6 0 8.3.9 11.4 2.6 13.6 7.8 19.5 37.5 14.9 75.7-1.1 9.4-2.9 19.3-5.1 29.4-19.6-4.8-41-8.5-63.5-10.9-13.5-18.5-27.5-35.3-41.6-50 32.6-30.3 63.2-46.9 84-46.9V78c-27.5 0-63.5 19.6-99.9 53.6-36.4-33.8-72.4-53.2-99.9-53.2v22.3c20.7 0 51.4 16.5 84 46.6-14 14.7-28 31.4-41.3 49.9-22.6 2.4-44 6.1-63.6 11-2.3-10-4-19.7-5.2-29-4.7-38.2 1.1-67.9 14.6-75.8 3-1.8 6.9-2.6 11.5-2.6V78.5c-8.4 0-16 1.8-22.6 5.6-28.1 16.2-34.4 66.7-19.9 130.1-62.2 19.2-102.7 49.9-102.7 82.3 0 32.5 40.7 63.3 103.1 82.4-14.4 63.6-8 114.2 20.2 130.4 6.5 3.8 14.1 5.6 22.5 5.6 27.5 0 63.5-19.6 99.9-53.6 36.4 33.8 72.4 53.2 99.9 53.2 8.4 0 16-1.8 22.6-5.6 28.1-16.2 34.4-66.7 19.9-130.1 62-19.1 102.5-49.9 102.5-82.3zm-130.2-66.7c-3.7 12.9-8.3 26.2-13.5 39.5-4.1-8-8.4-16-13.1-24-4.6-8-9.5-15.8-14.4-23.4 14.2 2.1 27.9 4.7 41 7.9zm-45.8 106.5c-7.8 13.5-15.8 26.3-24.1 38.2-14.9 1.3-30 2-45.2 2-15.1 0-30.2-.7-45-1.9-8.3-11.9-16.4-24.6-24.2-38-7.6-13.1-14.5-26.4-20.8-39.8 6.2-13.4 13.2-26.8 20.7-39.9 7.8-13.5 15.8-26.3 24.1-38.2 14.9-1.3 30-2 45.2-2 15.1 0 30.2.7 45 1.9 8.3 11.9 16.4 24.6 24.2 38 7.6 13.1 14.5 26.4 20.8 39.8-6.3 13.4-13.2 26.8-20.7 39.9zm32.3-13c5.4 13.4 10 26.8 13.8 39.8-13.1 3.2-26.9 5.9-41.2 8 4.9-7.7 9.8-15.6 14.4-23.7 4.6-8 8.9-16.1 13-24.1zM421.2 430c-9.3-9.6-18.6-20.3-27.8-32 9 .4 18.2.7 27.5.7 9.4 0 18.7-.2 27.8-.7-9 11.7-18.3 22.4-27.5 32zm-74.4-58.9c-14.2-2.1-27.9-4.7-41-7.9 3.7-12.9 8.3-26.2 13.5-39.5 4.1 8 8.4 16 13.1 24 4.7 8 9.5 15.8 14.4 23.4zM420.7 163c9.3 9.6 18.6 20.3 27.8 32-9-.4-18.2-.7-27.5-.7-9.4 0-18.7.2-27.8.7 9-11.7 18.3-22.4 27.5-32zm-74 58.9c-4.9 7.7-9.8 15.6-14.4 23.7-4.6 8-8.9 16-13 24-5.4-13.4-10-26.8-13.8-39.8 13.1-3.1 26.9-5.8 41.2-7.9zm-90.5 125.2c-35.4-15.1-58.3-34.9-58.3-50.6 0-15.7 22.9-35.6 58.3-50.6 8.6-3.7 18-7 27.7-10.1 5.7 19.6 13.2 40 22.5 60.9-9.2 20.8-16.6 41.1-22.2 60.6-9.9-3.1-19.3-6.5-28-10.2zM310 490c-13.6-7.8-19.5-37.5-14.9-75.7 1.1-9.4 2.9-19.3 5.1-29.4 19.6 4.8 41 8.5 63.5 10.9 13.5 18.5 27.5 35.3 41.6 50-32.6 30.3-63.2 46.9-84 46.9-4.5-.1-8.3-1-11.3-2.7zm237.2-76.2c4.7 38.2-1.1 67.9-14.6 75.8-3 1.8-6.9 2.6-11.5 2.6-20.7 0-51.4-16.5-84-46.6 14-14.7 28-31.4 41.3-49.9 22.6-2.4 44-6.1 63.6-11 2.3 10.1 4.1 19.8 5.2 29.1zm38.5-66.7c-8.6 3.7-18 7-27.7 10.1-5.7-19.6-13.2-40-22.5-60.9 9.2-20.8 16.6-41.1 22.2-60.6 9.9 3.1 19.3 6.5 28.1 10.2 35.4 15.1 58.3 34.9 58.3 50.6-.1 15.7-23 35.6-58.4 50.6zM320.8 78.4z"/><circle cx="420.9" cy="296.5" r="45.7"/><path d="M520.5 78.1z"/></g></svg>
+</file>
+
+<file path="src/reportWebVitals.js">
+const reportWebVitals = onPerfEntry => {
+  if (onPerfEntry && onPerfEntry instanceof Function) {
+    import('web-vitals').then(({ getCLS, getFID, getFCP, getLCP, getTTFB }) => {
+      getCLS(onPerfEntry);
+      getFID(onPerfEntry);
+      getFCP(onPerfEntry);
+      getLCP(onPerfEntry);
+      getTTFB(onPerfEntry);
+    });
+  }
+};
+
+export default reportWebVitals;
+</file>
+
+<file path="src/setupTests.js">
+// jest-dom adds custom jest matchers for asserting on DOM nodes.
+// allows you to do things like:
+// expect(element).toHaveTextContent(/react/i)
+// learn more: https://github.com/testing-library/jest-dom
+import '@testing-library/jest-dom';
+</file>
+
+</files>
