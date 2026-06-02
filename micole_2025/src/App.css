@@ -763,23 +763,74 @@ h1, h2, h3, h4 {
   }
 }
 
+.menu-hamburguesa {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.8em;
+  cursor: pointer;
+  padding: 10px;
+  transition: var(--transition);
+}
+
+.menu-hamburguesa:hover {
+  color: var(--secondary-color);
+  transform: scale(1.1);
+}
+
 @media (max-width: 768px) {
   .cabecera-seccion {
-    flex-direction: column;
-    padding: 15px;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    position: relative;
   }
   
-  .cabecera-seccion a h1 {
-    margin-bottom: 15px;
+  .menu-hamburguesa {
+    display: block;
+  }
+  
+  .cabecera-navegacion {
+    position: fixed;
+    top: 70px;
+    right: -100%;
+    width: 80%;
+    max-width: 300px;
+    height: calc(100vh - 70px);
+    background: linear-gradient(135deg, var(--primary-color) 0%, #1a2980 100%);
+    transition: right 0.3s ease-in-out;
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.3);
+    z-index: 999;
+    overflow-y: auto;
+  }
+  
+  .cabecera-navegacion.menu-abierto {
+    right: 0;
   }
   
   .cabecera-navegacion ul {
-    flex-wrap: wrap;
-    justify-content: center;
+    flex-direction: column;
+    padding: 30px 20px;
+    gap: 10px;
   }
   
   .cabecera-navegacion li {
-    margin: 5px 10px;
+    margin: 0;
+    width: 100%;
+  }
+  
+  .cabecera-navegacion a {
+    display: block;
+    padding: 15px 20px;
+    border-radius: 8px;
+    text-align: left;
+    font-size: 1.1em;
+  }
+  
+  .cabecera-navegacion a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
   }
   
   .contenido-seccion {
@@ -865,15 +916,40 @@ h1, h2, h3, h4 {
     margin-right: 0;
     margin-bottom: 5px;
   }
+  
+  .filtros-colegios {
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px;
+  }
+  
+  .filtro-busqueda,
+  .filtro-distrito,
+  .filtro-nivel,
+  .filtro-precio,
+  .filtro-calificacion {
+    min-width: 100%;
+  }
+  
+  .campo-formulario input,
+  .campo-formulario textarea {
+    font-size: 16px;
+  }
 }
 
 @media (max-width: 480px) {
   .contenido-tarjeta {
     padding: 20px;
+    margin: 0 auto;
+    max-width: 90%;
   }
   
   .contenido-tarjeta h1 {
-    font-size: 2em;
+    font-size: 1.8em;
+  }
+  
+  .contenido-tarjeta p {
+    font-size: 1em;
   }
   
   .tarjeta-2 h3 {
@@ -882,12 +958,44 @@ h1, h2, h3, h4 {
   
   .info-text h3,
   .seccion-servicio-text h3 {
-    font-size: 1.7em;
+    font-size: 1.5em;
+  }
+  
+  .info-text p,
+  .seccion-servicio-text p {
+    font-size: 1em;
   }
   
   .read-more-btn {
     padding: 12px 25px;
     font-size: 0.9em;
+    width: 100%;
+  }
+  
+  .seccion-academias h2 {
+    font-size: 1.8em;
+  }
+  
+  .seccion-academias {
+    padding: 50px 3%;
+  }
+  
+  .info-text,
+  .seccion-servicio-text {
+    padding: 40px 5%;
+  }
+  
+  .footer-main {
+    padding: 50px 5% 40px;
+  }
+  
+  .footer-logo h1 {
+    font-size: 2em;
+  }
+  
+  .footer-enlaces h3,
+  .footer-contacto h3 {
+    font-size: 1.3em;
   }
 }
 

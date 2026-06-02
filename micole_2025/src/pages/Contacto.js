@@ -17,7 +17,7 @@ function Contacto() {
   };
 
   const validarTelefono = (telefono) => {
-    const regex = /^[\d\s\-\+\(\)]{9,}$/;
+    const regex = /^[\d\s+()-]{9,}$/;
     return regex.test(telefono);
   };
 
