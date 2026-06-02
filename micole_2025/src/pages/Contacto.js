@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import useInView from '../hooks/useInView';
 
 function Contacto() {
   const [formData, setFormData] = useState({
@@ -10,6 +11,10 @@ function Contacto() {
 
   const [errores, setErrores] = useState({});
   const [enviado, setEnviado] = useState(false);
+  const [enviando, setEnviando] = useState(false);
+
+  const [refHero, heroVisible] = useInView({ threshold: 0.1 });
+  const [refForm, formVisible] = useInView({ threshold: 0.1 });
 
   const validarEmail = (email) => {
     const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -74,21 +79,25 @@ function Contacto() {
       setErrores(nuevosErrores);
       setEnviado(false);
     } else {
-      console.log('Formulario enviado:', formData);
-      setEnviado(true);
-      setFormData({
-        nombre: '',
-        email: '',
-        telefono: '',
-        mensaje: ''
-      });
-      setErrores({});
+      setEnviando(true);
+      setTimeout(() => {
+        console.log('Formulario enviado:', formData);
+        setEnviado(true);
+        setEnviando(false);
+        setFormData({
+          nombre: '',
+          email: '',
+          telefono: '',
+          mensaje: ''
+        });
+        setErrores({});
+      }, 1500);
     }
   };
 
   return (
-    <div className="pagina-contacto">
-      <section className="contenido-seccion" style={{height: '40vh'}}>
+    <div className="pagina-contacto pagina-transicion">
+      <section ref={refHero} className={`contenido-seccion slide-up ${heroVisible ? 'visible' : ''}`} style={{height: '40vh'}}>
         <div className="contenido-imagen" style={{backgroundImage: "url('./img/colegio-2.png')"}}></div>
         <div className="contenido-overlay"></div>
         <div className="contenido-tarjeta">
@@ -97,7 +106,7 @@ function Contacto() {
         </div>
       </section>
 
-      <section className="info-micole">
+      <section ref={refForm} className={`info-micole slide-up ${formVisible ? 'visible' : ''}`}>
         <div className="info-text">
           <h3>Envíanos un Mensaje</h3>
           <p>¿Tienes preguntas sobre algún colegio? ¿Necesitas asesoría personalizada? Completa el formulario y nuestro equipo te contactará a la brevedad.</p>
@@ -161,7 +170,9 @@ function Contacto() {
               {errores.mensaje && <span className="error-texto">{errores.mensaje}</span>}
             </div>
 
-            <button type="submit" className="read-more-btn">ENVIAR MENSAJE</button>
+            <button type="submit" className="read-more-btn" disabled={enviando}>
+              {enviando ? 'ENVIANDO...' : 'ENVIAR MENSAJE'}
+            </button>
           </form>
         </div>
         <div className="info-image-micole"></div>

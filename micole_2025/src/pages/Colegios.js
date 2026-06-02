@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import colegiosData from '../data/colegiosData';
+import useInView from '../hooks/useInView';
 
 function Colegios() {
   const [busqueda, setBusqueda] = useState('');
@@ -7,6 +8,9 @@ function Colegios() {
   const [nivelSeleccionado, setNivelSeleccionado] = useState('');
   const [precioMaximo, setPrecioMaximo] = useState('');
   const [calificacionMinima, setCalificacionMinima] = useState('');
+
+  const [refHero, heroVisible] = useInView({ threshold: 0.1 });
+  const [refTarjetas, tarjetasVisible] = useInView({ threshold: 0.1 });
 
   const distritos = [...new Set(colegiosData.map(c => c.ubicacion.split(',')[0].trim()))];
 
@@ -21,8 +25,8 @@ function Colegios() {
   });
 
   return (
-    <div className="pagina-colegios">
-      <section className="contenido-seccion" style={{height: '40vh'}}>
+    <div className="pagina-colegios pagina-transicion">
+      <section ref={refHero} className={`contenido-seccion slide-up ${heroVisible ? 'visible' : ''}`} style={{height: '40vh'}}>
         <div className="contenido-imagen" style={{backgroundImage: "url('./img/colegio1.jpg')"}}></div>
         <div className="contenido-overlay"></div>
         <div className="contenido-tarjeta">
@@ -100,9 +104,13 @@ function Colegios() {
         {colegiosFiltrados.length === 0 ? (
           <p className="sin-resultados">No se encontraron colegios con los filtros seleccionados.</p>
         ) : (
-          <div className="tarjetas-1">
-            {colegiosFiltrados.map((colegio) => (
-              <div key={colegio.id} className="tarjeta-2">
+          <div ref={refTarjetas} className="tarjetas-1">
+            {colegiosFiltrados.map((colegio, index) => (
+              <div 
+                key={colegio.id} 
+                className={`tarjeta-2 slide-up ${tarjetasVisible ? 'visible' : ''}`}
+                style={{ transitionDelay: `${index * 0.1}s` }}
+              >
                 <div 
                   className="imagen-leccion-placeholder"
                   style={{backgroundImage: `url(${colegio.imagen})`}}
