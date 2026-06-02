@@ -158,7 +158,7 @@ h1, h2, h3, h4 {
   position: absolute;
   top: 0;
   left: 0; 
-  background-image: url('/img/colegio-1.png');
+  background-image: url('./img/colegio-1.png');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -300,7 +300,7 @@ h1, h2, h3, h4 {
 .imagen-leccion-placeholder {
   height: 220px;
   display: block;
-  background-image: url('/img/colegio-2.png');
+  background-image: url('./img/colegio-2.png');
   background-size: cover;
   background-position: 10px -10px;
   background-repeat: no-repeat;
@@ -313,14 +313,14 @@ h1, h2, h3, h4 {
 }
 
 .lesson__matematica {
-  background-image: url('/img/academia-2.jpg');
+  background-image: url('./img/academia-2.jpg');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
 }
 
 .lesson__RendimientoAcademico {
-  background-image: url('/img/academia-3.jpg');
+  background-image: url('./img/academia-3.jpg');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -399,7 +399,7 @@ h1, h2, h3, h4 {
 
 .info-image-micole {
   flex: 1;
-  background-image: url('/img/padres.jpg');
+  background-image: url('./img/padres.jpg');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -432,7 +432,7 @@ h1, h2, h3, h4 {
 
 .seccion-servicio-imagen {
   flex: 1;
-  background-image: url('/img/grupo8.png');
+  background-image: url('./img/grupo8.png');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
