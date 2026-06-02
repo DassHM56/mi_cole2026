@@ -915,3 +915,55 @@ h1, h2, h3, h4 {
     transform: translateY(0px);
   }
 }
+
+.filtros-colegios {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 20px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: var(--shadow-md);
+}
+
+.filtro-busqueda,
+.filtro-distrito {
+  flex: 1;
+  min-width: 250px;
+  position: relative;
+}
+
+.filtro-busqueda input,
+.filtro-distrito select {
+  width: 100%;
+  padding: 12px 12px 12px 40px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 1em;
+  transition: var(--transition);
+}
+
+.filtro-busqueda i,
+.filtro-distrito i {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--primary-color);
+}
+
+.filtro-busqueda input:focus,
+.filtro-distrito select:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(58, 80, 160, 0.1);
+}
+
+.sin-resultados {
+  text-align: center;
+  padding: 40px;
+  font-size: 1.2em;
+  color: #666;
+}
