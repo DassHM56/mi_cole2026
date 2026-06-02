@@ -1,3 +1,5 @@
+import colegiosData from '../data/colegiosData';
+
 function Colegios() {
   return (
     <div className="pagina-colegios">
@@ -13,21 +15,28 @@ function Colegios() {
       <section className="seccion-academias">
         <h2>Colegios Destacados</h2>
         <div className="tarjetas-1">
-          <div className="tarjeta-2">
-            <div className="imagen-leccion-placeholder"></div>
-            <h3>Colegio Nacional</h3>
-            <p>Una de las instituciones más prestigiosas con más de 100 años de excelencia académica.</p>
-          </div>
-          <div className="tarjeta-2">
-            <div className="imagen-leccion-placeholder lesson__matematica"></div>
-            <h3>Colegio Moderno</h3>
-            <p>Educación integral con enfoque en tecnología y desarrollo de habilidades del siglo XXI.</p>
-          </div>
-          <div className="tarjeta-2">
-            <div className="imagen-leccion-placeholder lesson__RendimientoAcademico"></div>
-            <h3>Colegio Bilingüe</h3>
-            <p>Formación bilingüe con programas internacionales y certificación Cambridge.</p>
-          </div>
+          {colegiosData.map((colegio) => (
+            <div key={colegio.id} className="tarjeta-2">
+              <div 
+                className="imagen-leccion-placeholder"
+                style={{backgroundImage: `url(${colegio.imagen})`}}
+              ></div>
+              <h3>{colegio.nombre}</h3>
+              <p style={{padding: '0 20px', fontSize: '0.9em', color: '#666', margin: '0'}}>
+                <i className="fas fa-map-marker-alt" style={{marginRight: '5px', color: '#F39C12'}}></i>
+                {colegio.ubicacion}
+              </p>
+              <p style={{padding: '10px 20px 5px 20px', fontSize: '0.95em', margin: '0'}}>
+                <strong>Niveles:</strong> {colegio.niveles.join(', ')}
+              </p>
+              <p style={{padding: '5px 20px', fontSize: '0.95em', margin: '0'}}>
+                <strong>Mensualidad:</strong> S/ {colegio.mensualidadAprox}
+              </p>
+              <p style={{padding: '5px 20px 20px 20px', fontSize: '0.95em', margin: '0'}}>
+                <strong>Calificación:</strong> {'⭐'.repeat(Math.floor(colegio.calificacionPadres))} {colegio.calificacionPadres}/5
+              </p>
+            </div>
+          ))}
         </div>
       </section>
     </div>
