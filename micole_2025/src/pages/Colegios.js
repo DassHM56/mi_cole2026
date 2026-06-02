@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import colegiosData from '../data/colegiosData';
 import useInView from '../hooks/useInView';
 
@@ -106,10 +107,11 @@ function Colegios() {
         ) : (
           <div ref={refTarjetas} className="tarjetas-1">
             {colegiosFiltrados.map((colegio, index) => (
-              <div 
+              <Link 
                 key={colegio.id} 
+                to={`/colegio/${colegio.id}`}
                 className={`tarjeta-2 slide-up ${tarjetasVisible ? 'visible' : ''}`}
-                style={{ transitionDelay: `${index * 0.1}s` }}
+                style={{ transitionDelay: `${index * 0.1}s`, textDecoration: 'none', color: 'inherit' }}
               >
                 <div 
                   className="imagen-leccion-placeholder"
@@ -129,7 +131,7 @@ function Colegios() {
                 <p style={{padding: '5px 20px 20px 20px', fontSize: '0.95em', margin: '0'}}>
                   <strong>Calificación:</strong> {'⭐'.repeat(Math.floor(colegio.calificacionPadres))} {colegio.calificacionPadres}/5
                 </p>
-              </div>
+              </Link>
             ))}
           </div>
         )}
