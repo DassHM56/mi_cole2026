@@ -4,13 +4,20 @@ import colegiosData from '../data/colegiosData';
 function Colegios() {
   const [busqueda, setBusqueda] = useState('');
   const [distritoSeleccionado, setDistritoSeleccionado] = useState('');
+  const [nivelSeleccionado, setNivelSeleccionado] = useState('');
+  const [precioMaximo, setPrecioMaximo] = useState('');
+  const [calificacionMinima, setCalificacionMinima] = useState('');
 
   const distritos = [...new Set(colegiosData.map(c => c.ubicacion.split(',')[0].trim()))];
 
   const colegiosFiltrados = colegiosData.filter(colegio => {
     const coincideNombre = colegio.nombre.toLowerCase().includes(busqueda.toLowerCase());
     const coincideDistrito = !distritoSeleccionado || colegio.ubicacion.includes(distritoSeleccionado);
-    return coincideNombre && coincideDistrito;
+    const coincideNivel = !nivelSeleccionado || colegio.niveles.includes(nivelSeleccionado);
+    const coincidePrecio = !precioMaximo || colegio.mensualidadAprox <= parseInt(precioMaximo);
+    const coincideCalificacion = !calificacionMinima || colegio.calificacionPadres >= parseFloat(calificacionMinima);
+    
+    return coincideNombre && coincideDistrito && coincideNivel && coincidePrecio && coincideCalificacion;
   });
 
   return (
@@ -49,6 +56,43 @@ function Colegios() {
                   {distrito}
                 </option>
               ))}
+            </select>
+          </div>
+          <div className="filtro-nivel">
+            <i className="fas fa-graduation-cap"></i>
+            <select
+              value={nivelSeleccionado}
+              onChange={(e) => setNivelSeleccionado(e.target.value)}
+            >
+              <option value="">Todos los niveles</option>
+              <option value="Inicial">Inicial</option>
+              <option value="Primaria">Primaria</option>
+              <option value="Secundaria">Secundaria</option>
+            </select>
+          </div>
+          <div className="filtro-precio">
+            <i className="fas fa-dollar-sign"></i>
+            <select
+              value={precioMaximo}
+              onChange={(e) => setPrecioMaximo(e.target.value)}
+            >
+              <option value="">Cualquier precio</option>
+              <option value="800">Hasta S/ 800</option>
+              <option value="1000">Hasta S/ 1000</option>
+              <option value="1500">Hasta S/ 1500</option>
+              <option value="2000">Hasta S/ 2000</option>
+            </select>
+          </div>
+          <div className="filtro-calificacion">
+            <i className="fas fa-star"></i>
+            <select
+              value={calificacionMinima}
+              onChange={(e) => setCalificacionMinima(e.target.value)}
+            >
+              <option value="">Cualquier calificación</option>
+              <option value="4">4 estrellas o más</option>
+              <option value="4.5">4.5 estrellas o más</option>
+              <option value="4.8">4.8 estrellas o más</option>
             </select>
           </div>
         </div>
