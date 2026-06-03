@@ -4,11 +4,21 @@ export const colegiosService = {
   obtenerTodos: async (filtros = {}) => {
     const params = new URLSearchParams();
     
-    if (filtros.distrito) params.append('distrito', filtros.distrito);
-    if (filtros.nivel) params.append('nivel', filtros.nivel);
-    if (filtros.precioMax) params.append('precioMax', filtros.precioMax);
-    if (filtros.calificacionMin) params.append('calificacionMin', filtros.calificacionMin);
-    if (filtros.busqueda) params.append('busqueda', filtros.busqueda);
+    if (filtros.distrito && filtros.distrito.trim() !== '') {
+      params.append('distrito', filtros.distrito.trim());
+    }
+    if (filtros.nivel && filtros.nivel.trim() !== '') {
+      params.append('nivel', filtros.nivel.trim());
+    }
+    if (filtros.precioMax && filtros.precioMax.toString().trim() !== '') {
+      params.append('precioMax', filtros.precioMax);
+    }
+    if (filtros.calificacionMin && filtros.calificacionMin.toString().trim() !== '') {
+      params.append('calificacionMin', filtros.calificacionMin);
+    }
+    if (filtros.busqueda && filtros.busqueda.trim() !== '') {
+      params.append('busqueda', filtros.busqueda.trim());
+    }
     
     const queryString = params.toString() ? `?${params.toString()}` : '';
     return await api.get(`/colegios${queryString}`);

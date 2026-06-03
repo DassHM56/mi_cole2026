@@ -16,29 +16,29 @@ async function obtenerColegios(req, res) {
     
     const params = {};
     
-    if (distrito) {
+    if (distrito && distrito.trim() !== '') {
       sqlQuery += ` AND c.distrito = @distrito`;
-      params.distrito = distrito;
+      params.distrito = distrito.trim();
     }
     
-    if (nivel) {
+    if (nivel && nivel.trim() !== '') {
       sqlQuery += ` AND n.nombre = @nivel`;
-      params.nivel = nivel;
+      params.nivel = nivel.trim();
     }
     
-    if (precioMax) {
+    if (precioMax && precioMax.trim() !== '' && !isNaN(precioMax)) {
       sqlQuery += ` AND c.mensualidad_aprox <= @precioMax`;
       params.precioMax = parseFloat(precioMax);
     }
     
-    if (calificacionMin) {
+    if (calificacionMin && calificacionMin.trim() !== '' && !isNaN(calificacionMin)) {
       sqlQuery += ` AND c.calificacion_promedio >= @calificacionMin`;
       params.calificacionMin = parseFloat(calificacionMin);
     }
     
-    if (busqueda) {
+    if (busqueda && busqueda.trim() !== '') {
       sqlQuery += ` AND c.nombre LIKE @busqueda`;
-      params.busqueda = `%${busqueda}%`;
+      params.busqueda = `%${busqueda.trim()}%`;
     }
     
     sqlQuery += ` GROUP BY c.id, c.nombre, c.ubicacion, c.distrito, c.mensualidad_aprox, 
@@ -54,7 +54,7 @@ async function obtenerColegios(req, res) {
     res.json(colegios);
   } catch (error) {
     console.error('Error al obtener colegios:', error);
-    res.status(500).json({ mensaje: 'Error al obtener colegios' });
+    res.status(500).json({ mensaje: 'Error al obtener colegios', error: error.message });
   }
 }
 
