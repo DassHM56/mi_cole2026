@@ -14,37 +14,37 @@ async function obtenerColegios(req, res) {
       WHERE c.activo = 1
     `;
     
-    const params = [];
+    const params = {};
     
     if (distrito) {
       sqlQuery += ` AND c.distrito = @distrito`;
-      params.push({ name: 'distrito', value: distrito });
+      params.distrito = distrito;
     }
     
     if (nivel) {
       sqlQuery += ` AND n.nombre = @nivel`;
-      params.push({ name: 'nivel', value: nivel });
+      params.nivel = nivel;
     }
     
     if (precioMax) {
       sqlQuery += ` AND c.mensualidad_aprox <= @precioMax`;
-      params.push({ name: 'precioMax', value: parseFloat(precioMax) });
+      params.precioMax = parseFloat(precioMax);
     }
     
     if (calificacionMin) {
       sqlQuery += ` AND c.calificacion_promedio >= @calificacionMin`;
-      params.push({ name: 'calificacionMin', value: parseFloat(calificacionMin) });
+      params.calificacionMin = parseFloat(calificacionMin);
     }
     
     if (busqueda) {
       sqlQuery += ` AND c.nombre LIKE @busqueda`;
-      params.push({ name: 'busqueda', value: `%${busqueda}%` });
+      params.busqueda = `%${busqueda}%`;
     }
     
     sqlQuery += ` GROUP BY c.id, c.nombre, c.ubicacion, c.distrito, c.mensualidad_aprox, 
                   c.calificacion_promedio, c.descripcion, c.imagen_url`;
     
-    const result = await query(sqlQuery);
+    const result = await query(sqlQuery, params);
     
     const colegios = result.recordset.map(c => ({
       ...c,
