@@ -1,0 +1,199 @@
+const { query } = require('../config/db');
+
+async function obtenerColegios(req, res) {
+  try {
+    const { distrito, nivel, precioMax, calificacionMin, busqueda } = req.query;
+    
+    let sqlQuery = `
+      SELECT c.id, c.nombre, c.ubicacion, c.distrito, c.mensualidad_aprox, 
+             c.calificacion_promedio, c.descripcion, c.imagen_url,
+             STRING_AGG(n.nombre, ', ') AS niveles
+      FROM Colegios c
+      LEFT JOIN Colegio_Niveles cn ON c.id = cn.colegio_id
+      LEFT JOIN Niveles n ON cn.nivel_id = n.id
+      WHERE c.activo = 1
+    `;
+    
+    const params = [];
+    
+    if (distrito) {
+      sqlQuery += ` AND c.distrito = @distrito`;
+      params.push({ name: 'distrito', value: distrito });
+    }
+    
+    if (nivel) {
+      sqlQuery += ` AND n.nombre = @nivel`;
+      params.push({ name: 'nivel', value: nivel });
+    }
+    
+    if (precioMax) {
+      sqlQuery += ` AND c.mensualidad_aprox <= @precioMax`;
+      params.push({ name: 'precioMax', value: parseFloat(precioMax) });
+    }
+    
+    if (calificacionMin) {
+      sqlQuery += ` AND c.calificacion_promedio >= @calificacionMin`;
+      params.push({ name: 'calificacionMin', value: parseFloat(calificacionMin) });
+    }
+    
+    if (busqueda) {
+      sqlQuery += ` AND c.nombre LIKE @busqueda`;
+      params.push({ name: 'busqueda', value: `%${busqueda}%` });
+    }
+    
+    sqlQuery += ` GROUP BY c.id, c.nombre, c.ubicacion, c.distrito, c.mensualidad_aprox, 
+                  c.calificacion_promedio, c.descripcion, c.imagen_url`;
+    
+    const result = await query(sqlQuery);
+    
+    const colegios = result.recordset.map(c => ({
+      ...c,
+      niveles: c.niveles ? c.niveles.split(', ') : []
+    }));
+    
+    res.json(colegios);
+  } catch (error) {
+    console.error('Error al obtener colegios:', error);
+    res.status(500).json({ mensaje: 'Error al obtener colegios' });
+  }
+}
+
+async function obtenerColegioPorId(req, res) {
+  try {
+    const { id } = req.params;
+    
+    const result = await query(`
+      SELECT c.id, c.nombre, c.ubicacion, c.distrito, c.mensualidad_aprox, 
+             c.calificacion_promedio, c.descripcion, c.imagen_url,
+             STRING_AGG(n.nombre, ', ') AS niveles
+      FROM Colegios c
+      LEFT JOIN Colegio_Niveles cn ON c.id = cn.colegio_id
+      LEFT JOIN Niveles n ON cn.nivel_id = n.id
+      WHERE c.id = @id AND c.activo = 1
+      GROUP BY c.id, c.nombre, c.ubicacion, c.distrito, c.mensualidad_aprox, 
+               c.calificacion_promedio, c.descripcion, c.imagen_url
+    `, { id: parseInt(id) });
+    
+    if (result.recordset.length === 0) {
+      return res.status(404).json({ mensaje: 'Colegio no encontrado' });
+    }
+    
+    const colegio = result.recordset[0];
+    colegio.niveles = colegio.niveles ? colegio.niveles.split(', ') : [];
+    
+    const imagenes = await query(`
+      SELECT id, url, descripcion, orden 
+      FROM Imagenes 
+      WHERE colegio_id = @id AND activo = 1 
+      ORDER BY orden
+    `, { id: parseInt(id) });
+    
+    colegio.imagenes = imagenes.recordset;
+    
+    res.json(colegio);
+  } catch (error) {
+    console.error('Error al obtener colegio:', error);
+    res.status(500).json({ mensaje: 'Error al obtener colegio' });
+  }
+}
+
+async function crearColegio(req, res) {
+  try {
+    const { nombre, ubicacion, distrito, mensualidad_aprox, descripcion, imagen_url, niveles } = req.body;
+    
+    const result = await query(`
+      INSERT INTO Colegios (nombre, ubicacion, distrito, mensualidad_aprox, descripcion, imagen_url)
+      OUTPUT INSERTED.id
+      VALUES (@nombre, @ubicacion, @distrito, @mensualidad, @descripcion, @imagenUrl)
+    `, {
+      nombre,
+      ubicacion,
+      distrito,
+      mensualidad: parseFloat(mensualidad_aprox),
+      descripcion,
+      imagenUrl: imagen_url
+    });
+    
+    const colegioId = result.recordset[0].id;
+    
+    if (niveles && niveles.length > 0) {
+      for (const nivelNombre of niveles) {
+        const nivelResult = await query(`SELECT id FROM Niveles WHERE nombre = @nombre`, { nombre: nivelNombre });
+        if (nivelResult.recordset.length > 0) {
+          await query(`
+            INSERT INTO Colegio_Niveles (colegio_id, nivel_id) 
+            VALUES (@colegioId, @nivelId)
+          `, { colegioId, nivelId: nivelResult.recordset[0].id });
+        }
+      }
+    }
+    
+    res.status(201).json({ mensaje: 'Colegio creado exitosamente', id: colegioId });
+  } catch (error) {
+    console.error('Error al crear colegio:', error);
+    res.status(500).json({ mensaje: 'Error al crear colegio' });
+  }
+}
+
+async function actualizarColegio(req, res) {
+  try {
+    const { id } = req.params;
+    const { nombre, ubicacion, distrito, mensualidad_aprox, descripcion, imagen_url, niveles } = req.body;
+    
+    await query(`
+      UPDATE Colegios 
+      SET nombre = @nombre, ubicacion = @ubicacion, distrito = @distrito, 
+          mensualidad_aprox = @mensualidad, descripcion = @descripcion, 
+          imagen_url = @imagenUrl, updated_at = GETDATE()
+      WHERE id = @id
+    `, {
+      id: parseInt(id),
+      nombre,
+      ubicacion,
+      distrito,
+      mensualidad: parseFloat(mensualidad_aprox),
+      descripcion,
+      imagenUrl: imagen_url
+    });
+    
+    if (niveles) {
+      await query(`DELETE FROM Colegio_Niveles WHERE colegio_id = @id`, { id: parseInt(id) });
+      
+      for (const nivelNombre of niveles) {
+        const nivelResult = await query(`SELECT id FROM Niveles WHERE nombre = @nombre`, { nombre: nivelNombre });
+        if (nivelResult.recordset.length > 0) {
+          await query(`
+            INSERT INTO Colegio_Niveles (colegio_id, nivel_id) 
+            VALUES (@colegioId, @nivelId)
+          `, { colegioId: parseInt(id), nivelId: nivelResult.recordset[0].id });
+        }
+      }
+    }
+    
+    res.json({ mensaje: 'Colegio actualizado exitosamente' });
+  } catch (error) {
+    console.error('Error al actualizar colegio:', error);
+    res.status(500).json({ mensaje: 'Error al actualizar colegio' });
+  }
+}
+
+async function eliminarColegio(req, res) {
+  try {
+    const { id } = req.params;
+    
+    await query(`UPDATE Colegios SET activo = 0 WHERE id = @id`, { id: parseInt(id) });
+    
+    res.json({ mensaje: 'Colegio eliminado exitosamente' });
+  } catch (error) {
+    console.error('Error al eliminar colegio:', error);
+    res.status(500).json({ mensaje: 'Error al eliminar colegio' });
+  }
+}
+
+module.exports = {
+  obtenerColegios,
+  obtenerColegioPorId,
+  crearColegio,
+  actualizarColegio,
+  eliminarColegio
+};
