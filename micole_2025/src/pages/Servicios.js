@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import useInView from '../hooks/useInView';
 
 function PaginaServicios() {
@@ -43,7 +44,7 @@ function PaginaServicios() {
           <h3>Programas de Refuerzo Académico</h3>
           <p>Ofrecemos programas complementarios de refuerzo en matemáticas, inglés, comunicación y otras áreas para mejorar el rendimiento académico de tu hijo.</p>
           <p>Nuestros programas están diseñados por especialistas y se adaptan al nivel y ritmo de aprendizaje de cada estudiante.</p>
-          <button className="read-more-btn">SOLICITAR INFORMACIÓN</button>
+          <Link to="/contacto" className="read-more-btn">SOLICITAR INFORMACIÓN</Link>
         </div>
       </section>
     </div>

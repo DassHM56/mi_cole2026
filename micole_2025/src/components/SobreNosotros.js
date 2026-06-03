@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import useInView from '../hooks/useInView';
 
 function SobreNosotros() {
@@ -9,7 +10,7 @@ function SobreNosotros() {
       <div ref={refTexto} className={`info-text slide-left ${textoVisible ? 'visible' : ''}`}>
         <h3>Mi Cole buscamos por ti la mejor calidad de estudio</h3>
         <p>En mi colegio buscamos por ti la mejor calidad de estudio, para que puedas tener un mejor rendimiento academico, y asi poder tener un futuro mas brillante dando la informacion de los mejores colegios de Perú</p>
-        <button className="read-more-btn">SOBRE NOSOTROS</button>
+        <Link to="/sobre-nosotros" className="read-more-btn">SOBRE NOSOTROS</Link>
       </div>
       <div ref={refImagen} className={`info-image-micole slide-right ${imagenVisible ? 'visible' : ''}`}></div>
     </section>

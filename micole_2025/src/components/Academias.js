@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import useInView from '../hooks/useInView';
 
 function Academias() {
@@ -26,7 +27,7 @@ function Academias() {
           <p>Mejor en los cursos que no sientes que no aprendes, aqui tienes la solucion aqui te mostraremos la forma de mejorar tu rendimiento academico</p>
         </div>
       </div>
-      <button className="read-more-btn">MAS INFORMACIÓN</button>
+      <Link to="/informacion" className="read-more-btn">MAS INFORMACIÓN</Link>
     </section>
   );
 }
