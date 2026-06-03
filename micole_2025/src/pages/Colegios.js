@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import colegiosData from '../data/colegiosData';
+import useColegios from '../hooks/useColegios';
 import useInView from '../hooks/useInView';
 
 function Colegios() {
@@ -10,20 +10,26 @@ function Colegios() {
   const [precioMaximo, setPrecioMaximo] = useState('');
   const [calificacionMinima, setCalificacionMinima] = useState('');
 
+  const { colegios, loading, error, actualizarFiltros } = useColegios();
+
   const [refHero, heroVisible] = useInView({ threshold: 0.1 });
   const [refTarjetas, tarjetasVisible] = useInView({ threshold: 0.1 });
 
-  const distritos = [...new Set(colegiosData.map(c => c.ubicacion.split(',')[0].trim()))];
+  const distritos = [...new Set(colegios.map(c => c.distrito))];
 
-  const colegiosFiltrados = colegiosData.filter(colegio => {
-    const coincideNombre = colegio.nombre.toLowerCase().includes(busqueda.toLowerCase());
-    const coincideDistrito = !distritoSeleccionado || colegio.ubicacion.includes(distritoSeleccionado);
-    const coincideNivel = !nivelSeleccionado || colegio.niveles.includes(nivelSeleccionado);
-    const coincidePrecio = !precioMaximo || colegio.mensualidadAprox <= parseInt(precioMaximo);
-    const coincideCalificacion = !calificacionMinima || colegio.calificacionPadres >= parseFloat(calificacionMinima);
+  useEffect(() => {
+    const timeout = setTimeout(() => {
+      actualizarFiltros({
+        busqueda,
+        distrito: distritoSeleccionado,
+        nivel: nivelSeleccionado,
+        precioMax: precioMaximo,
+        calificacionMin: calificacionMinima,
+      });
+    }, 300);
     
-    return coincideNombre && coincideDistrito && coincideNivel && coincidePrecio && coincideCalificacion;
-  });
+    return () => clearTimeout(timeout);
+  }, [busqueda, distritoSeleccionado, nivelSeleccionado, precioMaximo, calificacionMinima, actualizarFiltros]);
 
   return (
     <div className="pagina-colegios pagina-transicion">
@@ -102,11 +108,15 @@ function Colegios() {
           </div>
         </div>
 
-        {colegiosFiltrados.length === 0 ? (
+        {loading ? (
+          <p className="sin-resultados">Cargando colegios...</p>
+        ) : error ? (
+          <p className="sin-resultados">Error al cargar colegios: {error}</p>
+        ) : colegios.length === 0 ? (
           <p className="sin-resultados">No se encontraron colegios con los filtros seleccionados.</p>
         ) : (
           <div ref={refTarjetas} className="tarjetas-1">
-            {colegiosFiltrados.map((colegio, index) => (
+            {colegios.map((colegio, index) => (
               <Link 
                 key={colegio.id} 
                 to={`/colegio/${colegio.id}`}
@@ -115,7 +125,7 @@ function Colegios() {
               >
                 <div 
                   className="imagen-leccion-placeholder"
-                  style={{backgroundImage: `url(${colegio.imagen})`}}
+                  style={{backgroundImage: `url(${colegio.imagen_url})`}}
                 ></div>
                 <h3>{colegio.nombre}</h3>
                 <p style={{padding: '0 20px', fontSize: '0.9em', color: '#666', margin: '0'}}>
@@ -126,10 +136,10 @@ function Colegios() {
                   <strong>Niveles:</strong> {colegio.niveles.join(', ')}
                 </p>
                 <p style={{padding: '5px 20px', fontSize: '0.95em', margin: '0'}}>
-                  <strong>Mensualidad:</strong> S/ {colegio.mensualidadAprox}
+                  <strong>Mensualidad:</strong> S/ {colegio.mensualidad_aprox}
                 </p>
                 <p style={{padding: '5px 20px 20px 20px', fontSize: '0.95em', margin: '0'}}>
-                  <strong>Calificación:</strong> {'⭐'.repeat(Math.floor(colegio.calificacionPadres))} {colegio.calificacionPadres}/5
+                  <strong>Calificación:</strong> {'⭐'.repeat(Math.floor(colegio.calificacion_promedio))} {colegio.calificacion_promedio}/5
                 </p>
               </Link>
             ))}

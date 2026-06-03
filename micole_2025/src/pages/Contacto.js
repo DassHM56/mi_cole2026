@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import useInView from '../hooks/useInView';
+import contactosService from '../services/contactosService';
 
 function Contacto() {
   const [formData, setFormData] = useState({
@@ -71,7 +72,7 @@ function Contacto() {
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const nuevosErrores = validar();
 
@@ -80,10 +81,9 @@ function Contacto() {
       setEnviado(false);
     } else {
       setEnviando(true);
-      setTimeout(() => {
-        console.log('Formulario enviado:', formData);
+      try {
+        await contactosService.enviar(formData);
         setEnviado(true);
-        setEnviando(false);
         setFormData({
           nombre: '',
           email: '',
@@ -91,7 +91,11 @@ function Contacto() {
           mensaje: ''
         });
         setErrores({});
-      }, 1500);
+      } catch (err) {
+        setErrores({ mensaje: err.message || 'Error al enviar el mensaje' });
+      } finally {
+        setEnviando(false);
+      }
     }
   };
 

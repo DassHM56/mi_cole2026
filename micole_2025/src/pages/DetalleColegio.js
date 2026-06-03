@@ -1,14 +1,42 @@
 import { useParams, Link } from 'react-router-dom';
-import colegiosData from '../data/colegiosData';
+import useColegio from '../hooks/useColegio';
 import useInView from '../hooks/useInView';
 
 function DetalleColegio() {
   const { id } = useParams();
-  const colegio = colegiosData.find(c => c.id === parseInt(id));
+  const { colegio, loading, error } = useColegio(id);
 
   const [refHero, heroVisible] = useInView({ threshold: 0.1 });
   const [refInfo, infoVisible] = useInView({ threshold: 0.1 });
   const [refCaracteristicas, caracteristicasVisible] = useInView({ threshold: 0.1 });
+
+  if (loading) {
+    return (
+      <div className="pagina-detalle pagina-transicion">
+        <section className="contenido-seccion" style={{height: '40vh'}}>
+          <div className="contenido-tarjeta">
+            <h1>Cargando...</h1>
+          </div>
+        </section>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="pagina-detalle pagina-transicion">
+        <section className="contenido-seccion" style={{height: '40vh'}}>
+          <div className="contenido-tarjeta">
+            <h1>Error</h1>
+            <p>{error}</p>
+            <Link to="/colegios" className="read-more-btn" style={{marginTop: '20px', display: 'inline-block'}}>
+              Volver a Colegios
+            </Link>
+          </div>
+        </section>
+      </div>
+    );
+  }
 
   if (!colegio) {
     return (
@@ -31,7 +59,7 @@ function DetalleColegio() {
   return (
     <div className="pagina-detalle pagina-transicion">
       <section ref={refHero} className={`contenido-seccion slide-up ${heroVisible ? 'visible' : ''}`} style={{height: '50vh'}}>
-        <div className="contenido-imagen" style={{backgroundImage: `url(${colegio.imagen})`}}></div>
+        <div className="contenido-imagen" style={{backgroundImage: `url(${colegio.imagen_url})`}}></div>
         <div className="contenido-overlay"></div>
         <div className="contenido-tarjeta">
           <Link to="/colegios" className="volver-colegios">
@@ -60,14 +88,14 @@ function DetalleColegio() {
               <i className="fas fa-dollar-sign"></i>
               <div>
                 <strong>Mensualidad Aproximada</strong>
-                <p>S/ {colegio.mensualidadAprox}</p>
+                <p>S/ {colegio.mensualidad_aprox}</p>
               </div>
             </div>
             <div className="detalle-info-item">
               <i className="fas fa-star"></i>
               <div>
                 <strong>Calificación de Padres</strong>
-                <p>{'⭐'.repeat(Math.floor(colegio.calificacionPadres))} {colegio.calificacionPadres}/5</p>
+                <p>{'⭐'.repeat(Math.floor(colegio.calificacion_promedio))} {colegio.calificacion_promedio}/5</p>
               </div>
             </div>
             <div className="detalle-info-item">
@@ -78,8 +106,14 @@ function DetalleColegio() {
               </div>
             </div>
           </div>
+          {colegio.descripcion && (
+            <div style={{marginTop: '30px'}}>
+              <h3>Descripción</h3>
+              <p>{colegio.descripcion}</p>
+            </div>
+          )}
         </div>
-        <div className="info-image-micole" style={{backgroundImage: `url(${colegio.imagen})`}}></div>
+        <div className="info-image-micole" style={{backgroundImage: `url(${colegio.imagen_url})`}}></div>
       </section>
 
       <section ref={refCaracteristicas} className="seccion-academias">
