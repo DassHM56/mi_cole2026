@@ -29,7 +29,8 @@ function Colegios() {
     }, 300);
     
     return () => clearTimeout(timeout);
-  }, [busqueda, distritoSeleccionado, nivelSeleccionado, precioMaximo, calificacionMinima, actualizarFiltros]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [busqueda, distritoSeleccionado, nivelSeleccionado, precioMaximo, calificacionMinima]);
 
   return (
     <div className="pagina-colegios pagina-transicion">

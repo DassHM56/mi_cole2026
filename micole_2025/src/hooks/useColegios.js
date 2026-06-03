@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect } from 'react';
 import colegiosService from '../services/colegiosService';
 
 function useColegios(filtrosIniciales = {}) {
@@ -7,23 +7,23 @@ function useColegios(filtrosIniciales = {}) {
   const [error, setError] = useState(null);
   const [filtros, setFiltros] = useState(filtrosIniciales);
 
-  const cargarColegios = useCallback(async () => {
-    try {
-      setLoading(true);
-      setError(null);
-      const data = await colegiosService.obtenerTodos(filtros);
-      setColegios(data);
-    } catch (err) {
-      setError(err.message);
-      console.error('Error al cargar colegios:', err);
-    } finally {
-      setLoading(false);
-    }
-  }, [filtros]);
-
   useEffect(() => {
+    const cargarColegios = async () => {
+      try {
+        setLoading(true);
+        setError(null);
+        const data = await colegiosService.obtenerTodos(filtros);
+        setColegios(data);
+      } catch (err) {
+        setError(err.message);
+        console.error('Error al cargar colegios:', err);
+      } finally {
+        setLoading(false);
+      }
+    };
+
     cargarColegios();
-  }, [cargarColegios]);
+  }, [filtros]);
 
   const actualizarFiltros = (nuevosFiltros) => {
     setFiltros(prev => ({ ...prev, ...nuevosFiltros }));
@@ -33,6 +33,20 @@ function useColegios(filtrosIniciales = {}) {
     setFiltros({});
   };
 
+  const recargar = async () => {
+    try {
+      setLoading(true);
+      setError(null);
+      const data = await colegiosService.obtenerTodos(filtros);
+      setColegios(data);
+    } catch (err) {
+      setError(err.message);
+      console.error('Error al recargar colegios:', err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return {
     colegios,
     loading,
@@ -40,7 +54,7 @@ function useColegios(filtrosIniciales = {}) {
     filtros,
     actualizarFiltros,
     limpiarFiltros,
-    recargar: cargarColegios,
+    recargar,
   };
 }
 
