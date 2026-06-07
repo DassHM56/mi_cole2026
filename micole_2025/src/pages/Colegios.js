@@ -1,7 +1,20 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import useColegios from '../hooks/useColegios';
-import useInView from '../hooks/useInView';
+
+function normalizarColegio(c) {
+  return {
+    id: c.id,
+    nombre: c.nombre || '',
+    ubicacion: c.ubicacion || '',
+    distrito: c.distrito || '',
+    mensualidad_aprox: Number(c.mensualidad_aprox) || 0,
+    calificacion_promedio: Number(c.calificacion_promedio) || 0,
+    descripcion: c.descripcion || '',
+    imagen_url: c.imagen_url || '',
+    niveles: Array.isArray(c.niveles) ? c.niveles : [],
+  };
+}
 
 function Colegios() {
   const [busqueda, setBusqueda] = useState('');
@@ -12,10 +25,8 @@ function Colegios() {
 
   const { colegios, loading, error, actualizarFiltros } = useColegios();
 
-  const [refHero, heroVisible] = useInView({ threshold: 0.1 });
-  const [refTarjetas, tarjetasVisible] = useInView({ threshold: 0.1 });
-
-  const distritos = [...new Set(colegios.map(c => c.distrito))];
+  const colegiosNormalizados = colegios.map(normalizarColegio);
+  const distritos = [...new Set(colegiosNormalizados.map(c => c.distrito).filter(Boolean))];
 
   useEffect(() => {
     const timeout = setTimeout(() => {
@@ -32,9 +43,11 @@ function Colegios() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [busqueda, distritoSeleccionado, nivelSeleccionado, precioMaximo, calificacionMinima]);
 
+  console.log('Datos a renderizar:', colegiosNormalizados);
+
   return (
     <div className="pagina-colegios pagina-transicion">
-      <section ref={refHero} className={`contenido-seccion slide-up ${heroVisible ? 'visible' : ''}`} style={{height: '40vh'}}>
+      <section className="contenido-seccion" style={{height: '40vh'}}>
         <div className="contenido-imagen" style={{backgroundImage: "url('./img/colegio1.jpg')"}}></div>
         <div className="contenido-overlay"></div>
         <div className="contenido-tarjeta">
@@ -113,21 +126,23 @@ function Colegios() {
           <p className="sin-resultados">Cargando colegios...</p>
         ) : error ? (
           <p className="sin-resultados">Error al cargar colegios: {error}</p>
-        ) : colegios.length === 0 ? (
+        ) : colegiosNormalizados.length === 0 ? (
           <p className="sin-resultados">No se encontraron colegios con los filtros seleccionados.</p>
         ) : (
-          <div ref={refTarjetas} className="tarjetas-1">
-            {colegios.map((colegio, index) => (
+          <div className="tarjetas-1">
+            {colegiosNormalizados.map((colegio) => (
               <Link 
                 key={colegio.id} 
                 to={`/colegio/${colegio.id}`}
-                className={`tarjeta-2 slide-up ${tarjetasVisible ? 'visible' : ''}`}
-                style={{ transitionDelay: `${index * 0.1}s`, textDecoration: 'none', color: 'inherit' }}
+                className="tarjeta-2"
+                style={{ textDecoration: 'none', color: 'inherit' }}
               >
-                <div 
-                  className="imagen-leccion-placeholder"
-                  style={{backgroundImage: `url(${colegio.imagen_url})`}}
-                ></div>
+                <img 
+                  src={colegio.imagen_url.replace('./', '/')}
+                  alt={colegio.nombre}
+                  onError={(e) => { e.target.onerror = null; e.target.src = '/img/colegio-1.png'; }}
+                  style={{ width: '100%', height: '200px', objectFit: 'cover' }}
+                />
                 <h3>{colegio.nombre}</h3>
                 <p style={{padding: '0 20px', fontSize: '0.9em', color: '#666', margin: '0'}}>
                   <i className="fas fa-map-marker-alt" style={{marginRight: '5px', color: '#F39C12'}}></i>

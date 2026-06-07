@@ -1365,3 +1365,56 @@ h1, h2, h3, h4 {
   font-size: 1.1em;
   line-height: 1.5;
 }
+
+.nav-auth-btn {
+  background: linear-gradient(45deg, var(--secondary-color) 0%, #e67e22 100%) !important;
+  color: white !important;
+  padding: 10px 20px !important;
+  border-radius: 25px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 4px 15px rgba(243, 156, 18, 0.3);
+  transition: all 0.3s ease !important;
+}
+
+.nav-auth-btn:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 20px rgba(243, 156, 18, 0.5) !important;
+}
+
+.nav-auth-btn::before {
+  display: none !important;
+}
+
+.nav-usuario {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--secondary-color) !important;
+  font-weight: 600 !important;
+  pointer-events: none;
+}
+
+.nav-usuario::before {
+  display: none !important;
+}
+
+.nav-logout-btn {
+  background: none;
+  border: 1px solid #e74c3c;
+  color: #e74c3c;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.9em;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.3s ease;
+}
+
+.nav-logout-btn:hover {
+  background: #e74c3c;
+  color: white;
+  transform: translateY(-1px);
+}
