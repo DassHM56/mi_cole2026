@@ -5,7 +5,7 @@ async function obtenerResenasPorColegio(req, res) {
     const { colegioId } = req.params;
     
     const result = await query(`
-      SELECT r.id, r.calificacion, r.comentario, r.created_at,
+      SELECT r.id, r.usuario_id, r.calificacion, r.comentario, r.created_at, r.updated_at, r.editada,
              u.nombre AS usuario_nombre
       FROM Resenas r
       INNER JOIN Usuarios u ON r.usuario_id = u.id
@@ -36,8 +36,8 @@ async function crearResena(req, res) {
     
     const result = await query(`
       INSERT INTO Resenas (colegio_id, usuario_id, calificacion, comentario)
-      OUTPUT INSERTED.id
       VALUES (@colegioId, @usuarioId, @calificacion, @comentario)
+      SELECT SCOPE_IDENTITY() AS id;
     `, {
       colegioId: colegio_id,
       usuarioId: usuario_id,
@@ -72,7 +72,7 @@ async function actualizarResena(req, res) {
     
     await query(`
       UPDATE Resenas 
-      SET calificacion = @calificacion, comentario = @comentario, updated_at = GETDATE()
+      SET calificacion = @calificacion, comentario = @comentario, editada = 1, updated_at = GETDATE()
       WHERE id = @id
     `, { id: parseInt(id), calificacion: parseInt(calificacion), comentario });
     

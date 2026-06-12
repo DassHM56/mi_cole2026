@@ -15,8 +15,8 @@ function useInView(options = {}) {
         }
       }
     }, {
-      threshold: options.threshold || 0.1,
-      rootMargin: options.rootMargin || '0px'
+      threshold: options.threshold ?? 0.1,
+      rootMargin: options.rootMargin ?? '0px'
     });
 
     if (currentRef) {

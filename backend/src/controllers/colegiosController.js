@@ -1,31 +1,39 @@
-const { query } = require('../config/db');
+  const { query } = require('../config/db');
 
-async function obtenerColegios(req, res) {
-  try {
-    const { distrito, nivel, precioMax, calificacionMin, busqueda } = req.query;
-    
-    let sqlQuery = `
-      SELECT c.id, c.nombre, c.ubicacion, c.distrito, c.mensualidad_aprox, 
-             c.calificacion_promedio, c.descripcion, c.imagen_url,
-             STRING_AGG(n.nombre, ', ') AS niveles
-      FROM Colegios c
-      LEFT JOIN Colegio_Niveles cn ON c.id = cn.colegio_id
-      LEFT JOIN Niveles n ON cn.nivel_id = n.id
-      WHERE c.activo = 1
-    `;
-    
-    const params = {};
-    
-    if (distrito && distrito.trim() !== '') {
-      sqlQuery += ` AND c.distrito = @distrito`;
-      params.distrito = distrito.trim();
-    }
-    
-    if (nivel && nivel.trim() !== '') {
-      sqlQuery += ` AND n.nombre = @nivel`;
-      params.nivel = nivel.trim();
-    }
-    
+  async function obtenerColegios(req, res) {
+    try {
+      const { distrito, nivel, precioMax, calificacionMin, busqueda } = req.query;
+      
+      let sqlQuery = `
+        SELECT c.id, c.nombre, c.ubicacion, c.distrito, c.mensualidad_aprox, 
+              c.calificacion_promedio, c.descripcion, c.imagen_url,
+              COUNT(DISTINCT r.id) AS cantidad_resenas,
+              STRING_AGG(n.nombre, ', ') AS niveles
+        FROM Colegios c
+        LEFT JOIN Colegio_Niveles cn ON c.id = cn.colegio_id
+        LEFT JOIN Resenas r ON c.id = r.colegio_id AND r.activo = 1
+        LEFT JOIN Niveles n ON cn.nivel_id = n.id
+        WHERE c.activo = 1
+      `;
+      
+      const params = {};
+      
+      if (distrito && distrito.trim() !== '') {
+        sqlQuery += ` AND c.distrito = @distrito`;
+        params.distrito = distrito.trim();
+      }
+      
+      if (nivel && nivel.trim() !== '') {
+        sqlQuery += ` 
+          AND EXISTS (
+            SELECT 1 FROM Colegio_Niveles cn2
+            INNER JOIN Niveles n2 ON cn2.nivel_id = n2.id
+            WHERE cn2.colegio_id = c.id AND n2.nombre = @nivel
+          )
+        `;
+        params.nivel = nivel.trim();
+      }
+      
     if (precioMax && precioMax.trim() !== '' && !isNaN(precioMax)) {
       sqlQuery += ` AND c.mensualidad_aprox <= @precioMax`;
       params.precioMax = parseFloat(precioMax);
@@ -65,9 +73,11 @@ async function obtenerColegioPorId(req, res) {
     const result = await query(`
       SELECT c.id, c.nombre, c.ubicacion, c.distrito, c.mensualidad_aprox, 
              c.calificacion_promedio, c.descripcion, c.imagen_url,
+             COUNT(DISTINCT r.id) AS cantidad_resenas,
              STRING_AGG(n.nombre, ', ') AS niveles
       FROM Colegios c
       LEFT JOIN Colegio_Niveles cn ON c.id = cn.colegio_id
+      LEFT JOIN Resenas r ON c.id = r.colegio_id AND r.activo = 1
       LEFT JOIN Niveles n ON cn.nivel_id = n.id
       WHERE c.id = @id AND c.activo = 1
       GROUP BY c.id, c.nombre, c.ubicacion, c.distrito, c.mensualidad_aprox, 

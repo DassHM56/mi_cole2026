@@ -27,7 +27,7 @@ export const colegiosService = {
   obtenerPorId: async (id) => {
     return await api.get(`/colegios/${id}`);
   },
-
+  
   crear: async (colegio) => {
     return await api.post('/colegios', colegio);
   },
