@@ -13,11 +13,13 @@ function useColegios() {
       try {
         setLoading(true);
         setError(null);
+        console.log('🔄 Cargando colegios con filtros:', filtros);
         const data = await colegiosService.obtenerTodos(filtros || {});
+        console.log('✅ Colegios cargados:', data.length, 'resultados');
         setColegios(data);
       } catch (err) {
         setError(err.message);
-        console.error('Error al cargar colegios:', err);
+        console.error('❌ Error al cargar colegios:', err);
       } finally {
         setLoading(false);
       }

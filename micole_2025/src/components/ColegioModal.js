@@ -110,6 +110,16 @@ function ColegioModal({
 
     const usuario = authService.obtenerUsuario();
 
+    function normalizeImageUrl(url) {
+      if (!url) return '';
+      const trimmed = String(url).trim();
+      if (/^https?:\/\//i.test(trimmed)) return trimmed;
+      let u = trimmed.replace(/^\.\//, '');
+      u = u.replace(/^src\//i, '');
+      u = u.replace(/^\/+/, '');
+      return `/${u}`;
+    }
+
     console.log('Usuario actual:', usuario);
     console.log('Reseñas del colegio:', resenas);
 
@@ -163,18 +173,10 @@ function ColegioModal({
 
         <div className="colegio-modal-left">
 
-            {!yaReseno && (
-                <button
-                    className="btn-agregar-resena"
-                    onClick={() => setMostrarFormulario(true)}
-                >
-                    Agregar reseña
-                </button>
-            )}
-
           <img
-            src={colegioActual.imagen_url.replace('./', '/')}
+            src={normalizeImageUrl(colegioActual.imagen_url) || '/img/colegio-1.png'}
             alt={colegioActual.nombre}
+            onError={(e) => { e.target.onerror = null; e.target.src = '/img/colegio-1.png'; }}
           />
 
           <h2>{colegioActual.nombre}</h2>

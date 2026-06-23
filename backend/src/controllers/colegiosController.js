@@ -8,11 +8,17 @@
         SELECT c.id, c.nombre, c.ubicacion, c.distrito, c.mensualidad_aprox, 
               c.calificacion_promedio, c.descripcion, c.imagen_url,
               COUNT(DISTINCT r.id) AS cantidad_resenas,
-              STRING_AGG(n.nombre, ', ') AS niveles
+              (
+                SELECT STRING_AGG(distinct_n.nombre, ', ')
+                FROM (
+                  SELECT DISTINCT n2.nombre
+                  FROM Colegio_Niveles cn2
+                  INNER JOIN Niveles n2 ON cn2.nivel_id = n2.id
+                  WHERE cn2.colegio_id = c.id
+                ) AS distinct_n
+              ) AS niveles
         FROM Colegios c
-        LEFT JOIN Colegio_Niveles cn ON c.id = cn.colegio_id
         LEFT JOIN Resenas r ON c.id = r.colegio_id AND r.activo = 1
-        LEFT JOIN Niveles n ON cn.nivel_id = n.id
         WHERE c.activo = 1
       `;
       
@@ -74,11 +80,17 @@ async function obtenerColegioPorId(req, res) {
       SELECT c.id, c.nombre, c.ubicacion, c.distrito, c.mensualidad_aprox, 
              c.calificacion_promedio, c.descripcion, c.imagen_url,
              COUNT(DISTINCT r.id) AS cantidad_resenas,
-             STRING_AGG(n.nombre, ', ') AS niveles
+             (
+               SELECT STRING_AGG(distinct_n.nombre, ', ')
+               FROM (
+                 SELECT DISTINCT n2.nombre
+                 FROM Colegio_Niveles cn2
+                 INNER JOIN Niveles n2 ON cn2.nivel_id = n2.id
+                 WHERE cn2.colegio_id = c.id
+               ) AS distinct_n
+             ) AS niveles
       FROM Colegios c
-      LEFT JOIN Colegio_Niveles cn ON c.id = cn.colegio_id
       LEFT JOIN Resenas r ON c.id = r.colegio_id AND r.activo = 1
-      LEFT JOIN Niveles n ON cn.nivel_id = n.id
       WHERE c.id = @id AND c.activo = 1
       GROUP BY c.id, c.nombre, c.ubicacion, c.distrito, c.mensualidad_aprox, 
                c.calificacion_promedio, c.descripcion, c.imagen_url
