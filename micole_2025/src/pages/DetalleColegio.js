@@ -95,7 +95,13 @@ function DetalleColegio() {
               <i className="fas fa-star"></i>
               <div>
                 <strong>Calificación de Padres</strong>
-                <p>{'⭐'.repeat(Math.floor(colegio.calificacion_promedio))} {colegio.calificacion_promedio}/5</p>
+                <p>
+                  {'⭐'.repeat(Math.floor(colegio.calificacion_promedio))} 
+                  {' '}
+                  {colegio.calificacion_promedio}/5
+                  {' '}
+                  ({colegio.cantidad_resenas || 0} reseñas)
+                </p>
               </div>
             </div>
             <div className="detalle-info-item">

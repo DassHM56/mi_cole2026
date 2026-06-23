@@ -21,13 +21,15 @@ export const colegiosService = {
     }
     
     const queryString = params.toString() ? `?${params.toString()}` : '';
-    return await api.get(`/colegios${queryString}`);
+    const url = `/colegios${queryString}`;
+    console.log('🌐 URL de request:', url);
+    return await api.get(url);
   },
 
   obtenerPorId: async (id) => {
     return await api.get(`/colegios/${id}`);
   },
-
+  
   crear: async (colegio) => {
     return await api.post('/colegios', colegio);
   },
